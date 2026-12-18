@@ -361,11 +361,11 @@ They sing, “everybody loves,” you know.<br>
   shows.forEach(show => {
     const date = new Date(show.dataset.date + "T00:00:00");
 
-    if (date >= today) {
-      document.getElementById("upcoming-shows").appendChild(show);
-    } else {
-      document.getElementById("past-shows").appendChild(show);
-    }
+ if (date >= today) {
+  document.getElementById("upcoming-shows").appendChild(show);
+} else {
+  document.getElementById("past-shows").appendChild(show);
+}
   });
 </script>
     </div>
