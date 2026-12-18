@@ -307,34 +307,67 @@ They sing, “everybody loves,” you know.<br>
 
     </div>
 
-    <!-- CALENDAR -->
-    <div id="calendar" class="section">
-      <h2>Upcoming</h2>
-      November 20, 2026 - Lee Ho Fooks (NYC, NY)<br>
-      November 27, 2026 - Alphaville (NYC, NY)*<br>
-     December 3, 2026 - Pianos (NYC, NY) <br>
+ <!-- CALENDAR -->
+<div id="calendar" class="section">
 
-      <h2>Past</h2>
-      October 24, 2026 - Chausseestraße 131 (Berlin, DE)<br>
-      October 23, 2026 - Ormside Projects (London, UK)<br>
-      October 19, 2026 - Cinetol (Amsterdam, NL)<br>
-      October 17, 2026 - Bodeek (Brussels, BE)<br>
-      October 15, 2026 - Péniche Adélaide (Paris, FR)<br>
-      October 10, 2026 - Windjammer (NYC, NY)*<br>
-      October 2, 2026 - Relax Lounge (NYC, NY)+<br>
-      September 7, 2026 - Sleepwalk (NYC, NY)+<br>
-      August 15, 2026 - Relax Lounge (NYC, NY)*<br>
-      August 8, 2026 - 95 Hathaway St (Providence, RI)*<br>
-      July 29, 2026 - Nightclub 101 (NYC, NY)+<br>
-      June 24, 2026 - Pianos (NYC, NY) <br>
-      June 9th, 2026 - Village Works Bookstore (NYC, NY)* <br>
-      May 21, 2026 - Amma Cafe (NYC, NY)*<br>
-      May 16, 2026 - Little Window (Kingston, NY)<br>
-      April 25, 2026 - house show (NYC, NY)<br>
-      March 31, 2026 - Little Window (Kingston, NY)<br>
-      March 29, 2026 - The Record Shop (NYC, NY)<br>
-      November 13, 2025 - Footsie's (Los Angeles, CA)
-      <br><br><br><br>*with Cookie<br><br>+with $quib
+  <h2>Upcoming</h2>
+  <div id="upcoming-shows"></div>
+
+  <h2>Past</h2>
+  <div id="past-shows"></div>
+
+  <br><br><br><br>
+  *with Cookie<br><br>
+  +with $quib
+
+  <!-- ALL SHOWS: Add new shows here -->
+  <div id="all-shows" hidden>
+  
+    <div class="show" data-date="2026-11-20">November 20, 2026 - Lee Ho Fooks [Single Release] (NYC, NY)</div>
+    <div class="show" data-date="2026-11-27">November 27, 2026 - Alphaville (NYC, NY)*</div>
+    <div class="show" data-date="2026-12-03">December 3, 2026 - Pianos (NYC, NY)</div>
+    <div class="show" data-date="2026-12-15">December 15, 2026 - Berlin (NYC, NY)*</div>
+    <div class="show" data-date="2026-12-15">December 18, 2026 - Relax (NYC, NY)*</div>
+
+    <div class="show" data-date="2026-10-24">October 24, 2026 - Chausseestraße 131 (Berlin, DE)</div>
+    <div class="show" data-date="2026-10-23">October 23, 2026 - Ormside Projects (London, UK)</div>
+    <div class="show" data-date="2026-10-19">October 19, 2026 - Cinetol (Amsterdam, NL)</div>
+    <div class="show" data-date="2026-10-17">October 17, 2026 - Bodeek (Brussels, BE)</div>
+    <div class="show" data-date="2026-10-15">October 15, 2026 - Péniche Adélaide (Paris, FR)</div>
+    <div class="show" data-date="2026-10-10">October 10, 2026 - Windjammer (NYC, NY)*</div>
+    <div class="show" data-date="2026-10-02">October 2, 2026 - Relax Lounge (NYC, NY)+</div>
+    <div class="show" data-date="2026-09-07">September 7, 2026 - Sleepwalk (NYC, NY)+</div>
+    <div class="show" data-date="2026-08-15">August 15, 2026 - Relax Lounge (NYC, NY)*</div>
+    <div class="show" data-date="2026-08-08">August 8, 2026 - 95 Hathaway St (Providence, RI)*</div>
+    <div class="show" data-date="2026-07-29">July 29, 2026 - Nightclub 101 (NYC, NY)+</div>
+    <div class="show" data-date="2026-06-24">June 24, 2026 - Pianos (NYC, NY)</div>
+    <div class="show" data-date="2026-06-09">June 9th, 2026 - Village Works Bookstore (NYC, NY)*</div>
+    <div class="show" data-date="2026-05-21">May 21, 2026 - Amma Cafe (NYC, NY)*</div>
+    <div class="show" data-date="2026-05-16">May 16, 2026 - Little Window (Kingston, NY)</div>
+    <div class="show" data-date="2026-04-25">April 25, 2026 - house show (NYC, NY)</div>
+    <div class="show" data-date="2026-03-31">March 31, 2026 - Little Window (Kingston, NY)</div>
+    <div class="show" data-date="2026-03-29">March 29, 2026 - The Record Shop (NYC, NY)</div>
+    <div class="show" data-date="2025-11-13">November 13, 2025 - Footsie's (Los Angeles, CA)</div>
+
+  </div>
+</div>
+
+<script>
+  const shows = document.querySelectorAll("#all-shows .show");
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  shows.forEach(show => {
+    const date = new Date(show.dataset.date + "T00:00:00");
+
+    if (date >= today) {
+      document.getElementById("upcoming-shows").appendChild(show);
+    } else {
+      document.getElementById("past-shows").appendChild(show);
+    }
+  });
+</script>
     </div>
 
     <!-- CV -->
